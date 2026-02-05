@@ -1,0 +1,206 @@
+/* --- Variables de Diseño (Coherencia Visual) --- */
+:host {
+  --primary: #4f46e5;    /* Índigo profesional */
+  --text-dark: #1e293b;  /* Gris muy oscuro para lectura */
+  --text-light: #64748b; /* Gris suave para descripciones */
+  --bg-card: #ffffff;
+  --bg-page: #f8fafc;    /* Fondo gris casi blanco */
+  --radius: 20px;        /* Bordes bastante redondeados (estilo moderno) */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.doc-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  background-color: var(--bg-page);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+}
+
+/* --- Header de la Sección --- */
+.doc-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+.doc-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #1e293b 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.doc-intro {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Grid Principal --- */
+.elements-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem; /* Espacio generoso entre tarjetas */
+}
+
+/* --- Tarjeta de Elemento (El contenedor mágico) --- */
+.element-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Mitad texto, mitad imagen */
+  gap: 4rem;
+  align-items: center;
+  background: var(--bg-card);
+  padding: 3rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Efecto Hover: La tarjeta se levanta */
+.element-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* --- Lógica Zig-Zag (Invertir orden) --- */
+.element-card.reverse {
+  direction: rtl; /* Invierte el orden visual de las columnas */
+}
+
+.element-card.reverse .text-content {
+  direction: ltr; /* Restaura la dirección del texto para que se lea bien */
+}
+
+/* --- Estilos del Texto --- */
+.text-content {
+  padding: 1rem;
+}
+
+/* Etiquetas de colores (Lo que hace que se vea muy pro) */
+.tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+}
+
+/* Colores específicos para cada tarjeta (según el orden en el HTML) */
+.element-card:nth-of-type(1) .tag { background: #e0e7ff; color: #4338ca; } /* Sidebar (Azul) */
+.element-card:nth-of-type(2) .tag { background: #dcfce7; color: #15803d; } /* Navbar (Verde) */
+.element-card:nth-of-type(3) .tag { background: #fae8ff; color: #a21caf; } /* Mobile (Fucsia) */
+.element-card:nth-of-type(4) .tag { background: #ffedd5; color: #c2410c; } /* User (Naranja) */
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+p {
+  color: var(--text-light);
+  line-height: 1.8; /* Buena legibilidad */
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+/* Lista de detalles con checkmarks */
+.details-list {
+  list-style: none;
+  padding: 0;
+}
+
+.details-list li {
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+  position: relative;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.details-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+/* --- Estilos de la Imagen (Visual Content) --- */
+.visual-content {
+  position: relative;
+  width: 100%;
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  /* Un borde sutil para que la imagen no se pierda en fondo blanco */
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.05); 
+  aspect-ratio: 16/10; /* Mantiene una proporción rectangular bonita */
+}
+
+.visual-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Asegura que la imagen llene el espacio sin deformarse */
+  transition: transform 0.7s ease;
+}
+
+/* Zoom suave en la imagen al pasar el mouse */
+.element-card:hover .visual-content img {
+  transform: scale(1.05);
+}
+
+/* --- Animación de Entrada --- */
+.fade-in {
+  animation: fadeUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive (Móvil) --- */
+@media (max-width: 900px) {
+  .doc-container {
+    padding: 2rem 1rem;
+  }
+
+  .doc-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .element-card {
+    grid-template-columns: 1fr; /* Una sola columna */
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  /* Desactivar el efecto zig-zag en móvil */
+  .element-card.reverse {
+    direction: ltr; 
+  }
+
+  /* Mover la imagen arriba en móvil para mejor flujo visual */
+  .visual-content {
+    order: -1; 
+  }
+}

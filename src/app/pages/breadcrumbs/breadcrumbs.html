@@ -1,0 +1,117 @@
+<div class="doc-container fade-in">
+
+  <header class="doc-header">
+    <h1>Breadcrumbs (Migas de Pan)</h1>
+    <p class="doc-intro">
+      Un sistema de navegación secundario que indica la ubicación del usuario dentro de la jerarquía del sitio.
+    </p>
+  </header>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <div class="icon-box">📍</div>
+      <h3>¿Para qué sirven?</h3>
+      <p>
+        Reducen la ansiedad del usuario al responder "¿Dónde estoy?". 
+        Además, permiten volver rápidamente a categorías superiores con un solo clic.
+      </p>
+    </div>
+    <div class="info-card">
+      <div class="icon-box">🕷️</div>
+      <h3>Importancia   </h3>
+      <p>
+        A Google le encantan. Ayudan a los motores de búsqueda a entender la estructura 
+        de tu web y mejoran la apariencia de tus resultados en las búsquedas.
+      </p>
+    </div>
+  </section>
+
+  <section class="live-demo-section">
+    <h2 class="demo-title">Pruébalo tú mismo</h2>
+    <p class="demo-subtitle">Navega por las carpetas para ver cómo crece el rastro de migas.</p>
+
+    <div class="browser-mockup">
+      
+      <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <a (click)="resetToHome()" [class.active]="currentLevel === 0">
+              <span class="crumb-icon">🏠</span> Inicio
+            </a>
+          </li>
+
+          <li *ngIf="currentLevel >= 1" class="separator">/</li>
+          <li *ngIf="currentLevel >= 1">
+            <a (click)="resetToProducts()" [class.active]="currentLevel === 1">Productos</a>
+          </li>
+
+          <li *ngIf="currentLevel >= 2" class="separator">/</li>
+          <li *ngIf="currentLevel >= 2">
+            <a (click)="resetToCategory()" [class.active]="currentLevel === 2">Tecnología</a>
+          </li>
+
+          <li *ngIf="currentLevel >= 3" class="separator">/</li>
+          <li *ngIf="currentLevel >= 3">
+            <span class="current-page">Laptops Gamer</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="viewport-content">
+        
+        <div *ngIf="currentLevel === 0" class="view-state fade-in-fast">
+          <h3>Bienvenido a la Tienda</h3>
+          <p>Selecciona una sección para empezar:</p>
+          <div class="folder-grid">
+            <button class="folder-btn" (click)="navigateTo(1, 'Productos')">
+              📁 Ver Productos
+            </button>
+            <button class="folder-btn disabled">
+              📁 Ver Servicios
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="currentLevel === 1" class="view-state fade-in-fast">
+          <h3>Catálogo de Productos</h3>
+          <p>Elige una categoría:</p>
+          <div class="folder-grid">
+            <button class="folder-btn" (click)="navigateTo(2, 'Tecnología')">
+              💻 Tecnología
+            </button>
+            <button class="folder-btn disabled">
+              👕 Ropa
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="currentLevel === 2" class="view-state fade-in-fast">
+          <h3>Sección Tecnología</h3>
+          <p>Viendo artículos disponibles:</p>
+          <div class="product-list">
+            <div class="product-item" (click)="navigateTo(3, 'Laptops Gamer')">
+              <span class="p-img">💻</span>
+              <span>Laptop Gamer</span>
+            </div>
+            <div class="product-item disabled">
+              <span class="p-img">🎧</span>
+              <span>Audífonos</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="currentLevel === 3" class="view-state fade-in-fast">
+          <div class="product-detail">
+            <div class="detail-icon">💻</div>
+            <h3>Laptop Gamer Xtreme</h3>
+            <p>Has llegado al final de la ruta.</p>
+            <button class="btn-back" (click)="resetToHome()">Volver al Inicio</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+</div>

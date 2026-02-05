@@ -1,0 +1,168 @@
+/* Variables locales */
+:host {
+  --primary: #2563eb;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --bg-card: #ffffff;
+  --bg-page: #f8fafc;
+  --radius: 16px;
+}
+
+.doc-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  background-color: var(--bg-page);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Header de la documentación */
+.doc-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.doc-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #1e293b, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.doc-intro {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grid de elementos */
+.elements-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Tarjetas de cada sección */
+.element-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+}
+
+.element-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Clase para invertir el orden (Texto derecha, Imagen izquierda) */
+.element-card.reverse {
+  direction: rtl; /* Truco para invertir grid visualmente */
+}
+
+.element-card.reverse .text-content {
+  direction: ltr; /* Restaurar texto */
+}
+
+/* Contenido de Texto */
+.text-content {
+  padding: 1rem;
+}
+
+.tag {
+  display: inline-block;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+p {
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+}
+
+.details-list li {
+  margin-bottom: 0.8rem;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--text-dark);
+}
+
+.details-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Contenido Visual (Imagen) */
+.visual-content {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius) / 1.5);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.visual-content img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.element-card:hover .visual-content img {
+  transform: scale(1.03);
+}
+
+/* Animación de entrada */
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .element-card, .element-card.reverse {
+    grid-template-columns: 1fr; /* Una sola columna */
+    gap: 1.5rem;
+    direction: ltr !important; /* Quitar inversión en móvil */
+  }
+  
+  .visual-content {
+    order: -1; /* Poner imagen arriba siempre en móvil */
+  }
+}

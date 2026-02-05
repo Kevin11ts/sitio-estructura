@@ -1,0 +1,38 @@
+<!--
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <ng-container *ngFor="let crumb of crumbs; let last = last">
+    
+    <a *ngIf="!last" [routerLink]="crumb.url">
+      {{ crumb.label }}
+    </a>
+
+    <span *ngIf="last" class="current" aria-current="page">
+      {{ crumb.label }}
+    </span>
+
+    <span *ngIf="!last" class="separator">
+      <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 9L5 5L1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+
+  </ng-container>
+</nav>
+
+-->
+
+<nav class="breadcrumb" aria-label="breadcrumb" *ngIf="crumbs.length > 1">
+  <ng-container *ngFor="let crumb of crumbs; let last = last">
+    
+    <a *ngIf="!last" [routerLink]="crumb.url">
+      {{ crumb.label }}
+    </a>
+
+    <span *ngIf="last" class="current">
+      {{ crumb.label }}
+    </span>
+
+    <span *ngIf="!last" class="separator">/</span>
+
+  </ng-container>
+</nav>

@@ -1,0 +1,242 @@
+/* --- VARIABLES --- */
+:host {
+  --barca-red: #a50044;
+  --barca-blue: #004d98;
+  --barca-gold: #edbb00;
+  --bg-dark: #0a0a0a;
+  --text-light: #f3f4f6;
+  --font-display: 'Inter', sans-serif;
+  
+  display: block;
+  background-color: white;
+  color: var(--bg-dark);
+  overflow-x: hidden;
+  font-family: var(--font-display);
+}
+
+.home-container { padding: 0; }
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* --- 1. HERO --- */
+.hero {
+  height: 95vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem; 
+
+  .title-wrapper {
+    z-index: 10;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    color: white;
+    
+    .main-title {
+      font-size: clamp(3.5rem, 13vw, 11rem);
+      font-weight: 900;
+      line-height: 0.85;
+      text-transform: uppercase;
+      letter-spacing: -3px;
+      margin: 0;
+
+      .outline {
+        -webkit-text-stroke: 2px white;
+        color: transparent;
+      }
+    }
+  }
+
+  .image-reveal {
+    position: absolute;
+    width: 60%;
+    height: 80%;
+    overflow: hidden;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(110%);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    &:hover img { transform: scale(1.05); }
+  }
+
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 40px; display: flex; align-items: center; gap: 20px; font-weight: 600;
+    .line { width: 80px; height: 2px; background: var(--bg-dark); }
+  }
+}
+
+/* --- 2. MATCH CENTER --- */
+.match-center {
+  background: var(--bg-dark);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-top: 10px solid var(--barca-gold);
+}
+
+.match-header {
+  font-size: 1rem; letter-spacing: 3px; color: var(--barca-gold); margin-bottom: 2rem; font-weight: 700;
+}
+
+.match-board {
+  display: flex; justify-content: center; align-items: center; gap: 3rem; flex-wrap: wrap;
+}
+
+.team {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  .crest { width: 100px; height: auto; filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); }
+  .team-name { font-weight: 900; font-size: 1.5rem; letter-spacing: 1px; }
+}
+
+.match-info {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  
+  .vs { font-size: 2rem; font-style: italic; color: #555; font-family: serif; }
+  .countdown {
+    background: #1a1a1a; padding: 1rem 2rem; border-radius: 8px; border: 1px solid #333;
+    .time { display: block; font-size: 2.5rem; font-weight: 700; color: white; line-height: 1; }
+    .date { font-size: 0.8rem; color: #888; letter-spacing: 1px; }
+  }
+  .btn-tickets {
+    background: var(--barca-gold); color: black; border: none; padding: 0.8rem 1.5rem;
+    font-weight: 800; cursor: pointer; text-transform: uppercase; transition: transform 0.2s;
+    &:hover { transform: scale(1.05); background: white; }
+  }
+}
+
+/* --- 3. IDENTITY GRID --- */
+.identity-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 4rem 2rem; max-width: 1400px; margin: 0 auto;
+
+  .grid-item {
+    height: 400px; position: relative; overflow: hidden; transition: transform 0.3s ease;
+    &.text {
+      display: flex; flex-direction: column; justify-content: center; padding: 2rem;
+      h3 { color: var(--barca-gold); letter-spacing: 2px; font-size: 1.5rem; margin-bottom: 1rem; }
+      p { font-size: 1.1rem; line-height: 1.6; max-width: 90%; }
+      .btn-link { margin-top: 2rem; background: none; border: none; text-align: left; font-weight: 700; cursor: pointer; color: var(--bg-dark); &:hover { color: var(--barca-red); } }
+    }
+    &.card-blau { 
+      background: var(--barca-blue); border-radius: 4px; display: flex; align-items: flex-end;
+      .card-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.5s; }
+      &:hover .card-img { opacity: 0.3; transform: scale(1.05); }
+      .card-label { position: absolute; bottom: 20px; left: 20px; color: white; font-weight: 700; font-size: 1.5rem; z-index: 2; }
+    }
+    &.card-grana { 
+      background: var(--barca-red); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;
+      .card-big-text { font-size: 5rem; font-weight: 800; line-height: 1; }
+      .card-label { letter-spacing: 4px; margin-top: 10px; }
+    }
+  }
+}
+
+/* --- 4. SHOP SECTION --- */
+.shop-section {
+  padding: 4rem 2rem; text-align: center;
+  .section-title { font-size: 3rem; margin-bottom: 3rem; text-transform: uppercase; font-weight: 900; }
+}
+
+.kits-container {
+  display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+}
+
+.kit-card {
+  width: 300px; height: 450px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+  
+  .kit-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px; transition: transform 0.3s; z-index: -1;
+    &.blaugrana { background: linear-gradient(135deg, #a50044 0%, #004d98 100%); }
+    &.away-bg { background: linear-gradient(135deg, #111 0%, #333 100%); }
+  }
+
+  img { width: 90%; transition: transform 0.4s ease-out; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+  
+  .kit-info {
+    position: absolute; bottom: 20px; opacity: 0; transform: translateY(20px); transition: all 0.3s;
+    h3 { color: rgb(0, 0, 0); margin-bottom: 10px; font-weight: 800; }
+    button { padding: 0.5rem 1.5rem; background: #a50044; border: none; font-weight: 700; cursor: pointer; }
+  }
+
+  &:hover {
+    img { transform: translateY(-40px) scale(1.1); }
+    .kit-info { opacity: 1; transform: translateY(0); }
+    .kit-bg { transform: scale(0.95); }
+  }
+}
+
+/* --- 5. STATS --- */
+.stats-section {
+  background-color: var(--bg-dark); color: white; padding: 6rem 2rem; position: relative; overflow: hidden; display: flex; justify-content: center;
+}
+.stats-container { display: flex; justify-content: space-around; width: 100%; max-width: 1200px; position: relative; z-index: 2; flex-wrap: wrap; gap: 3rem; }
+.stat-item {
+  text-align: center;
+  .stat-number { display: block; font-size: 5rem; font-weight: 900; color: transparent; -webkit-text-stroke: 2px var(--barca-gold); line-height: 1; margin-bottom: 0.5rem; transition: all 0.3s; }
+  &:hover .stat-number { color: var(--barca-gold); }
+  .stat-label { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: #888; }
+}
+.bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 15vw; font-weight: 900; color: rgba(255,255,255,0.03); z-index: 1; pointer-events: none; white-space: nowrap; }
+
+/* --- 6. MEMBERSHIP --- */
+.membership-cta {
+  height: 60vh;
+  background-image: url('https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=2023&auto=format&fit=crop');
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  &::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); }
+}
+
+.cta-content {
+  position: relative; z-index: 2; text-align: center; color: white;
+  .premium-tag { color: var(--barca-gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 1rem; display: block; }
+  h2 { font-size: 4rem; font-weight: 900; margin-bottom: 1rem; text-transform: uppercase; }
+  p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.8; }
+  .btn-gold { padding: 1rem 3rem; background: var(--barca-gold); color: black; border: none; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; &:hover { background: white; transform: translateY(-5px); } }
+}
+
+/* --- 7. LA MASIA --- */
+.masia-section {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh;
+}
+.masia-content {
+  background: #f8f8f8; padding: 4rem; display: flex; flex-direction: column; justify-content: center;
+  .tag-gold { color: var(--barca-gold); font-weight: 700; letter-spacing: 2px; margin-bottom: 1rem; display: block; }
+  h2 { font-size: 4rem; line-height: 1; margin-bottom: 2rem; color: var(--bg-dark); text-transform: uppercase; }
+  p { font-size: 1.2rem; color: #555; margin-bottom: 3rem; max-width: 500px; }
+  .players-list {
+    list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem;
+    li { padding: 0.5rem 1.5rem; border: 1px solid var(--bg-dark); border-radius: 50px; font-weight: 600; transition: all 0.3s; cursor: default; &:hover { background: var(--barca-red); border-color: var(--barca-red); color: white; } }
+  }
+}
+.masia-image { img { width: 100%; height: 100%; object-fit: cover; } }
+
+/* --- 8. MARQUEE --- */
+.marquee-container { background: var(--barca-blue); color: white; padding: 1.5rem 0; overflow: hidden; white-space: nowrap; border-top: 4px solid var(--barca-red); }
+.marquee-content { display: inline-block; animation: scroll 20s linear infinite; span { font-size: 3rem; font-weight: 900; text-transform: uppercase; margin: 0 2rem; font-style: italic; } .divider { color: var(--barca-gold); font-size: 2rem; vertical-align: middle; } }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .hero { flex-direction: column; justify-content: flex-start; padding-top: 15vh; .image-reveal { width: 100%; height: 50%; bottom: 0; top: auto; transform: none; } }
+  .match-board { flex-direction: column; gap: 1.5rem; }
+  .masia-section { grid-template-columns: 1fr; }
+  .masia-image { height: 400px; order: -1; }
+}
+
+/* Animación de entrada genérica */
+.fade-in { animation: fadeIn 1s ease-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

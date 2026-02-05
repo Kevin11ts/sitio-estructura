@@ -1,0 +1,48 @@
+
+
+/* Contenedor principal */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background-color: #f8f9fa; /* Fondo ligero opcional */
+  border-radius: 8px;
+  margin: 16px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Enlaces del breadcrumb */
+.breadcrumb a {
+  color: #5f6368;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+}
+
+/* Hover: Cambia a un color más vibrante */
+.breadcrumb a:hover {
+  color: #1a73e8;
+}
+
+/* Separador: Usamos un icono o carácter más elegante */
+.separator {
+  margin: 0 10px;
+  color: #bdc1c6;
+  font-weight: 300;
+  user-select: none; /* Evita que se seleccione el texto del separador */
+}
+
+/* Elemento actual: Más prominente pero elegante */
+.current {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202124;
+}
+
+/* Opcional: Icono de inicio */
+.breadcrumb-home {
+  margin-right: 4px;
+}

@@ -1,0 +1,212 @@
+/* Importamos Inter para un look muy limpio */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Fira+Code:wght@700&display=swap');
+
+:host {
+  /* --- AUMENTO DE LETRA --- */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 17px; /* Aumentado de 16px estándar a 17px para mayor legibilidad */
+  line-height: 1.6;
+  color: #1e293b;
+  display: block;
+  background-color: #f8fafc; /* Fondo general muy suave */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- TOPBAR CON GLASSMORPHISM MEJORADO --- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem; /* Más aire a los lados */
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px) saturate(180%); /* Más borroso y saturado */
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.03); /* Sombra sutil */
+}
+
+/* --- LOGO / BRAND (Mantenemos tu animación cool) --- */
+.brand {
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 1.6rem; /* Un poco más grande */
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #7c3aed);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 4s linear infinite;
+  position: relative;
+}
+
+/* Corchetes animados */
+.brand::before {
+  content: '<';
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+  opacity: 0;
+  transform: translateX(15px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* Efecto rebote */
+  font-size: 1.4rem;
+}
+
+.brand::after {
+  content: ' />';
+  color: #cbd5e1;
+  -webkit-text-fill-color: #cbd5e1;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-size: 1.4rem;
+}
+
+.brand:hover::before, .brand:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --- MENÚ DE NAVEGACIÓN --- */
+.menu {
+  display: flex;
+  gap: 8px;
+  margin: 0 2rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #64748b;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 50px; /* Botones totalmente redondos (Pills) */
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.menu a:hover {
+  color: #0f172a;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.menu a.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.15); /* Glow azul suave */
+}
+
+/* --- BUSCADOR MODERNO (CÁPSULA) --- */
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 50px; /* Cápsula completa */
+  padding: 4px;
+  padding-left: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.search-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #334155;
+  width: 180px; /* Ancho fijo */
+  transition: width 0.3s ease;
+}
+
+.search-input:focus {
+  width: 220px; /* Se expande al escribir */
+}
+
+.btn-search {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%; /* Botón redondo perfecto */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-left: 8px;
+}
+
+.btn-search:hover {
+  background-color: #2563eb;
+  transform: scale(1.05);
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.content {
+  flex: 1; /* Empuja el footer hacia abajo */
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  animation: fadeInPage 0.6s ease-out;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- FOOTER --- */
+.footer {
+  background-color: white;
+  border-top: 1px solid #e2e8f0;
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #64748b;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Responsive básico */
+@media (max-width: 900px) {
+  .topbar { padding: 1rem; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .menu { overflow-x: auto; width: 100%; padding-bottom: 5px; justify-content: center; }
+  .search-input:focus { width: 180px; } /* No expandir en móvil */
+}

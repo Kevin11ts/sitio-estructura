@@ -1,0 +1,211 @@
+/* --- Variables de Diseño (Consistencia) --- */
+:host {
+  --primary: #4f46e5;
+  --secondary: #64748b;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-dark: #1e293b;
+  --line-color: #cbd5e1; /* Color de las líneas conectoras */
+  --radius: 16px;
+}
+
+.doc-container {  
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  background-color: var(--bg-page);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+}
+
+.doc-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.doc-header h1 {
+  font-size: 3rem; font-weight: 800; margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--text-dark), var(--primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* --- PARTE 1: TARJETA DE DEFINICIÓN --- */
+.definition-card {
+  display: flex;
+  gap: 2rem;
+  background: linear-gradient(to right, #ffffff, #f0f9ff);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 4rem;
+  align-items: flex-start;
+}
+
+.def-icon {
+  font-size: 3rem;
+  background: #e0f2fe;
+  width: 80px; height: 80px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.def-content h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+.def-content p { line-height: 1.7; color: var(--secondary); }
+
+
+/* --- PARTE 2: ESTILOS DEL DIAGRAMA (SITEMAP TREE) --- */
+.diagram-section {
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.diagram-title {
+  font-size: 1.5rem;
+  margin-bottom: 3rem;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.sitemap-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Estilo Base de las Tarjetas (Nodos) */
+.node-card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  border: 2px solid transparent; /* Borde transparente para hover */
+  width: 200px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 2; /* Encima de las líneas */
+}
+
+.node-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+}
+
+.node-icon { display: block; font-size: 2rem; margin-bottom: 0.5rem; }
+.node-title { display: block; font-weight: 700; color: var(--text-dark); }
+.node-desc { display: block; font-size: 0.85rem; color: var(--secondary); margin-top: 0.5rem; }
+
+/* Estilos específicos de nodos */
+.home-node { background: #eef2ff; border-color: #c7d2fe; width: 220px;}
+.home-node .node-title { font-size: 1.2rem; color: var(--primary); }
+
+/* Nodo actual (donde estás ahora) */
+.current-node {
+  background: #f0fdf4; /* Fondo verde suave */
+  border: 2px solid #22c55e;
+}
+.tag-current {
+  display: inline-block; background: #22c55e; color: white;
+  font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;
+  margin-top: 8px; font-weight: 600;
+}
+
+/* Nodos de utilidad y error */
+.utility-node { background: #f8fafc; border: 1px solid #e2e8f0; width: 180px;}
+.error-node { background: #fef2f2; border: 1px solid #fecaca; width: 180px;}
+.error-node .node-title { color: #ef4444; }
+
+/* --- ESTRUCTURA Y LÍNEAS CONECTORAS --- */
+
+/* 1. Línea vertical principal desde Inicio */
+.tree-connector-vertical {
+  width: 2px;
+  height: 40px; /* Largo de la línea */
+  background-color: var(--line-color);
+  margin: 0 auto;
+}
+.tree-connector-vertical.small-gap { height: 30px; }
+
+
+/* 2. Contenedor de las ramas */
+.branch-group {
+  display: flex;
+  gap: 2rem; /* Espacio entre tarjetas horizontales */
+  justify-content: center;
+  position: relative;
+  padding-top: 20px; /* Espacio para los conectores pequeños */
+}
+
+/* 3. La línea horizontal que une las ramas */
+.branches-horizon-line {
+  height: 2px;
+  background-color: var(--line-color);
+  width: 80%; /* Ancho relativo para no llegar a los bordes exactos */
+  margin: 0 auto;
+  position: relative;
+  top: 2px; /* Ajuste fino para alinear */
+}
+
+/* 4. Conectores pequeños hacia arriba desde cada tarjeta */
+.branch-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.connector-up {
+  width: 2px;
+  height: 20px;
+  background-color: var(--line-color);
+}
+
+/* Grupo de utilidad al final */
+.level-utility {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  position: relative;
+}
+
+/* Línea horizontal pequeña sobre utilidades */
+.level-utility::before {
+    content: '';
+    position: absolute;
+    top: -30px; /* Subir para conectar con la línea vertical superior */
+    left: 50%;
+    width: 60%; /* Ancho limitado solo a estos dos elementos */
+    height: 2px;
+    background: var(--line-color);
+    transform: translateX(-50%);
+}
+
+/* Conectores para los nodos de utilidad */
+.utility-group .node-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; /* Altura del conector */
+    left: 50%;
+    width: 2px;
+    height: 30px;
+    background: var(--line-color);
+}
+
+/* Animación de entrada */
+.fade-in { animation: fadeIn 0.8s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); }}
+
+/* --- Responsive para móvil --- */
+@media (max-width: 900px) {
+  .definition-card { flex-direction: column; align-items: center; text-align: center; gap: 1rem;}
+  
+  /* En móvil, el árbol se vuelve una lista vertical */
+  .branch-group, .level-utility { flex-direction: column; gap: 2rem; }
+  .branches-horizon-line, .level-utility::before, .utility-group .node-card::before { display: none; /* Ocultar líneas horizontales complejas en móvil */ }
+  .connector-up { height: 30px; } /* Conectores verticales más largos */
+  .node-card { width: 100%; max-width: 280px; } /* Tarjetas más anchas */
+}

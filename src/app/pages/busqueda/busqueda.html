@@ -1,0 +1,100 @@
+<div class="doc-container fade-in">
+
+  <header class="doc-header">
+    <h1>Búsqueda Inteligente</h1>
+    <p class="doc-intro">
+      Encuentra páginas, secciones y configuraciones en tiempo real.
+    </p>
+  </header>
+
+  <section class="search-hero">
+    <div class="search-box-wrapper">
+      <span class="search-icon">🔍</span>
+      
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Ej: menú, breadcrumbs, mapa..." 
+        [(ngModel)]="query"
+        (keyup.enter)="doSearch()"
+      >
+      
+      <div class="action-buttons">
+        <button class="btn-primary" (click)="doSearch()">Buscar</button>
+        <button class="btn-ghost" (click)="clear()" *ngIf="query">Limpiar</button>
+      </div>
+    </div>
+    
+    <p class="search-hint">Presiona <strong>Enter</strong> para buscar</p>
+  </section>
+
+  <section class="filters-section">
+    <div class="filter-card">
+      <div class="filter-header">
+        <span class="icon">⚡</span>
+        <h3>Filtros de Precisión</h3>
+      </div>
+      
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label>Tipo de Contenido</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="filters.type" (change)="doSearch()">
+              <option value="todos">Todos</option>
+              <option value="pagina">Página</option>
+              <option value="seccion">Sección</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Tema / Sección</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="filters.section" (change)="doSearch()">
+              <option value="todas">Todas</option>
+              <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-area">
+    
+    <ng-container *ngIf="results$ | async as results">
+      
+      <h3 class="results-title" *ngIf="results.length > 0">
+        Resultados encontrados ({{ results.length }})
+      </h3>
+
+      <div *ngIf="results.length === 0" class="empty-state">
+        <div class="empty-icon">📂</div>
+        <h4>Sin resultados</h4>
+        <p>No encontramos nada que coincida con tu búsqueda. Intenta con otros filtros.</p>
+      </div>
+
+      <div class="results-grid" *ngIf="results.length > 0">
+        
+        <a *ngFor="let item of results" 
+           class="result-card" 
+           [routerLink]="item.path">
+          
+           <div class="card-icon">📄</div>
+           
+           <div class="card-content">
+             <div class="card-top">
+               <h4>{{ item.title }}</h4>
+               <span class="badge">{{ item.section }}</span>
+             </div>
+             <p>{{ item.description }}</p>
+           </div>
+           
+           <div class="card-arrow">→</div>
+        </a>
+
+      </div>
+    </ng-container>
+  </section>
+
+</div>

@@ -1,0 +1,227 @@
+/* --- Variables Consistentes --- */
+:host {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-dark: #1e293b;
+  --text-gray: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.doc-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  background-color: var(--bg-page);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+}
+
+.doc-header { text-align: center; margin-bottom: 3rem; }
+.doc-header h1 { 
+  font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;
+  background: linear-gradient(to right, #1e293b, #4f46e5);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.doc-intro { color: var(--text-gray); }
+
+
+/* --- 1. HERO SEARCH (Input Grande) --- */
+.search-hero { margin-bottom: 3rem; position: relative; }
+
+.search-box-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: 50px; /* Forma de píldora */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.search-box-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+  transform: translateY(-2px);
+}
+
+.search-icon { font-size: 1.2rem; margin-right: 1rem; opacity: 0.5; }
+
+.search-input {
+  flex: 1;
+  border: none;
+  font-size: 1.1rem;
+  outline: none;
+  color: var(--text-dark);
+  background: transparent;
+  padding: 0.5rem 0;
+}
+
+.action-buttons { display: flex; gap: 0.5rem; }
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-gray);
+  border: none;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn-ghost:hover { color: #ef4444; } /* Rojo al limpiar */
+
+.search-hint { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #94a3b8; }
+
+
+/* --- 2. FILTERS SECTION (Selects bonitos) --- */
+.filters-section { margin-bottom: 3rem; }
+
+.filter-card {
+  background: var(--bg-card);
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.filter-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filter-header h3 { font-size: 1rem; margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.filter-header .icon { color: var(--primary); }
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.filter-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-gray);
+  margin-bottom: 0.5rem;
+}
+
+/* Custom Select Styling */
+.select-wrapper { position: relative; }
+.select-wrapper::after {
+  content: '▼';
+  font-size: 0.7rem;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-gray);
+  pointer-events: none;
+}
+
+select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  appearance: none; /* Quita estilo default del navegador */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+select:hover { background: #e2e8f0; }
+select:focus { outline: none; border-color: var(--primary); background: white; }
+
+
+/* --- 3. RESULTS AREA --- */
+.results-title { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 700; }
+
+.results-grid { display: flex; flex-direction: column; gap: 1rem; }
+
+/* Result Card */
+.result-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-decoration: none; /* Quita subrayado de enlace */
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.result-card:hover {
+  transform: translateX(5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-icon {
+  width: 45px; height: 45px;
+  background: #e0e7ff; color: var(--primary);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.card-content { flex: 1; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+.card-top h4 { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+
+.badge {
+  background: #f1f5f9;
+  color: var(--text-gray);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.card-content p { margin: 0; color: var(--text-gray); font-size: 0.9rem; }
+
+.card-arrow { font-weight: bold; color: #cbd5e1; transition: 0.2s; }
+.result-card:hover .card-arrow { color: var(--primary); transform: translateX(5px); }
+
+
+/* --- EMPTY STATE --- */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+.empty-state h4 { margin-bottom: 0.5rem; color: var(--text-dark); }
+.empty-state p { color: var(--text-gray); }
+
+/* Animación */
+.fade-in { animation: fadeIn 0.6s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); }}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .search-box-wrapper { flex-direction: column; padding: 1rem; border-radius: 20px; }
+  .search-input { width: 100%; text-align: center; margin: 1rem 0; }
+  .filter-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .result-card { flex-direction: column; align-items: flex-start; }
+  .card-top { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
